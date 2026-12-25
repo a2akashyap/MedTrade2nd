@@ -1,0 +1,28 @@
+/* Medtrade — section editor (admin only) */
+.mt-group-desc{margin:4px 0 12px;color:#50575e}
+.mt-fields{display:grid;gap:16px}
+.mt-field{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:start;padding-bottom:16px;border-bottom:1px solid #f0f0f1}
+.mt-field:last-child{border-bottom:0;padding-bottom:0}
+.mt-field__label{font-weight:600;padding-top:6px}
+.mt-field .description{margin-top:6px}
+@media (max-width:900px){.mt-field{grid-template-columns:1fr;gap:6px}}
+
+.mt-image{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mt-image__preview img{display:block;width:160px;height:90px;border-radius:4px;object-fit:cover;border:1px solid #dcdcde}
+.mt-image__remove{color:#b32d2e;cursor:pointer}
+.mt-image:not(.has-image) .mt-image__remove{display:none}
+
+.mt-repeater__rows{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:8px}
+.mt-row{display:grid;grid-template-columns:24px minmax(0,1fr) 28px;gap:10px;align-items:start;margin:0;padding:12px;border:1px solid #dcdcde;border-radius:4px;background:#fbfbfc}
+.mt-row--placeholder{min-height:60px;border:2px dashed #c3c4c7;background:transparent}
+.mt-row__handle{cursor:move;color:#8c8f94;padding-top:22px}
+.mt-row__fields{display:flex;flex-wrap:wrap;gap:10px}
+.mt-subfield{display:grid;gap:4px;flex:1 1 180px;min-width:0}
+.mt-subfield--icon{flex:0 1 200px}
+.mt-subfield--number,.mt-subfield--select{flex:0 1 160px}
+.mt-subfield--textarea,.mt-subfield--lines{flex:2 1 320px}
+.mt-subfield__label{font-size:12px;font-weight:600;color:#50575e}
+.mt-subfield input[type=text],.mt-subfield textarea,.mt-subfield select{width:100%}
+.mt-subfield .mt-icon a{display:block;font-size:12px;margin-top:2px}
+.mt-row__remove{color:#b32d2e;padding-top:20px;cursor:pointer}
+.mt-row__remove:hover{color:#8a2424}

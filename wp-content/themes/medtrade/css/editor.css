@@ -1,0 +1,8 @@
+/* Block editor: match the front-end content area (.prose) */
+body{font-family:var(--font-body);color:var(--text-body);background:#fff}
+.wp-block{max-width:var(--container-prose)}
+.wp-block[data-align="wide"],.wp-block[data-align="full"]{max-width:none}
+h2.wp-block{font:var(--type-h3);color:var(--ink-900)}
+h3.wp-block{font:var(--type-h4);color:var(--ink-900)}
+.spec-grid{padding-left:0}
+.spec-grid li::before{content:"✓";color:var(--teal-600);font-weight:700;margin-right:4px}

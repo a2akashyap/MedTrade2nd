@@ -1,0 +1,20 @@
+/*
+Theme Name:        Medtrade
+Theme URI:         https://www.medtradehealth.com
+Author:            Medtrade Private Limited
+Description:       Custom theme for Medtrade Private Limited (Hulhumalé, Maldives). Converted from the original static website: page templates for every page, a Solutions post type, editable content sections, Customizer settings for company details, menus, a working enquiry form and built-in SEO tags.
+Version:           1.0.0
+Requires at least: 6.3
+Tested up to:      6.4
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       medtrade
+Tags:              custom-menu, featured-images, translation-ready, accessibility-ready, one-column
+*/
+
+/*
+ * The design lives in /css (variables, base, components, layout, animations,
+ * carousel) and is enqueued from inc/enqueue.php. WordPress-specific rules are
+ * in css/wordpress.css. This file only holds the theme header.
+ */

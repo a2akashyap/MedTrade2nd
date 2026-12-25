@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Medtrade — WordPress integration
+   Core WordPress classes, admin bar offset, blocks inside .prose,
+   pagination, search, comments and the enquiry form alert.
+   ========================================================================== */
+
+/* Admin bar: keep the fixed header below it for logged-in users */
+.admin-bar .site-header{top:32px}
+@media (max-width:782px){.admin-bar .site-header{top:46px}}
+@media (max-width:600px){html #wpadminbar{position:fixed}} /* keep the bar pinned so the header never overlaps it */
+
+/* Footer logo (same white logo as the header) */
+.site-footer__logo{display:inline-flex;justify-self:start;line-height:0}
+.site-footer__logo img{display:block;width:auto;height:42px}
+@media (max-width:420px){.site-footer__logo img{height:38px}}
+
+/* Core accessibility helpers */
+.screen-reader-text{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.screen-reader-text:focus{z-index:100;top:16px;left:16px;width:auto;height:auto;padding:12px 18px;clip:auto;border-radius:var(--radius-sm);background:var(--ink-900);color:#fff;font-weight:600}
+
+/* Alignment + captions */
+.alignleft{float:left;margin:.4em 1.6em 1em 0}
+.alignright{float:right;margin:.4em 0 1em 1.6em}
+.aligncenter{display:block;margin-left:auto;margin-right:auto}
+.wp-caption,.wp-block-image figcaption,.wp-element-caption{font-size:13px;color:var(--text-muted)}
+.wp-caption-text,.wp-element-caption{margin-top:8px}
+.gallery-caption{display:block}
+.sticky .service-card__title,.bypostauthor>.comment-body .comment-author{color:var(--teal-700)}
+
+/* Block content inside .prose (page and solution bodies) */
+.prose img{border-radius:var(--radius-md);height:auto}
+.prose a:not(.btn){color:var(--text-accent);text-decoration:underline;text-underline-offset:3px}
+.prose a:not(.btn):hover{color:var(--ink-900)}
+.prose ol{padding-left:1.4em}
+.prose blockquote,.prose .wp-block-quote{padding:4px 0 4px 20px;border-left:3px solid var(--teal-500);font:var(--type-lead);color:var(--ink-900)}
+.prose table{width:100%;border-collapse:collapse;font-size:15px}
+.prose th,.prose td{padding:10px 12px;border-bottom:1px solid var(--border-subtle);text-align:left}
+.prose .wp-block-button__link{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--teal-700);color:#fff;font-weight:600;text-decoration:none}
+.prose .wp-block-button__link:hover{background:var(--ink-900);color:#fff}
+.prose .wp-block-separator{border:0;border-top:1px solid var(--border-subtle)}
+.prose .form-note a{color:inherit}
+.prose .alignwide,.prose .alignfull{max-width:none}
+.entry-content::after{content:"";display:table;clear:both}
+
+/* Page links + post meta + post navigation */
+.page-links{display:flex;gap:8px;margin-top:2em;font-weight:600}
+.post-meta{font-size:14px;color:var(--text-muted)}
+.post-navigation{padding-top:8px;border-top:1px solid var(--border-subtle)}
+.post-navigation .nav-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:24px 0}
+.post-navigation .nav-next{text-align:right}
+.post-navigation a{display:grid;gap:6px;font-weight:600;color:var(--ink-900)}
+.post-navigation .eyebrow{font-size:12px}
+
+/* Archive pagination */
+.pagination{margin-top:clamp(32px,4vw,56px)}
+.pagination .nav-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pagination .page-numbers{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--border-default);font-weight:600;color:var(--ink-900);transition:background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast)}
+.pagination .page-numbers:hover{border-color:var(--teal-500);color:var(--teal-700)}
+.pagination .page-numbers.current{background:var(--ink-900);border-color:var(--ink-900);color:#fff}
+.pagination .page-numbers.dots{border:0}
+
+/* Search form */
+.search-form{display:flex;gap:10px;max-width:560px}
+.search-form .field__control{flex:1}
+.search-form .btn{flex:none}
+@media (max-width:520px){.search-form{flex-direction:column}}
+
+/* Enquiry form: server-side error + sending state */
+.form-alert{margin-bottom:16px;padding:12px 16px;border-radius:var(--radius-md);background:var(--danger-100);color:var(--danger-600);font-size:14px;font-weight:600}
+.form-alert[hidden]{display:none}
+.form.is-sending .btn[type=submit]{opacity:.7;pointer-events:none}
+.form-card.is-sent .form-success{display:grid}
+
+/* Comments */
+.comments{margin-top:8px}
+.comment-list{list-style:none;padding:0}
+.comment-list .children{list-style:none;padding-left:clamp(16px,4vw,40px)}
+.comment-body{padding:20px 0;border-bottom:1px solid var(--border-subtle)}
+.comment-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--text-muted)}
+.comment-author{display:flex;gap:10px;align-items:center;font-weight:600;color:var(--ink-900)}
+.comment-author .avatar{border-radius:50%}
+.comment-respond{margin-top:32px}
+.comment-form{display:grid;gap:16px}
+.comment-form label{display:block;margin-bottom:6px;font-weight:600;color:var(--ink-900)}
+.comment-form input[type=text],.comment-form input[type=email],.comment-form input[type=url],.comment-form textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border-default);border-radius:var(--radius-md);font:inherit}
+.comment-form input:focus,.comment-form textarea:focus{outline:none;border-color:var(--teal-500);box-shadow:var(--shadow-focus)}
+.comment-form-cookies-consent{display:flex;gap:8px;align-items:flex-start}
+.comment-form-cookies-consent label{margin:0;font-weight:400}
